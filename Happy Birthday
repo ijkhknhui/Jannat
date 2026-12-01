@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Esha ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #21002e, #65004d, #16002e);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    position: relative;
+}
+
+.glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #ff4da6;
+    filter: blur(120px);
+    opacity: .5;
+    z-index: 0;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+.small {
+    color: #ffb6d9;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 75px);
+    color: #ffb6d9;
+    text-shadow: 0 0 25px #ff1493;
+    animation: pulse 2s infinite;
+}
+
+.name {
+    font-size: clamp(30px, 7vw, 55px);
+    margin-top: 10px;
+    color: #fff;
+}
+
+.date {
+    margin: 25px;
+    color: #ffc1e1;
+    font-size: 19px;
+}
+
+.heart {
+    font-size: 65px;
+    margin: 20px;
+    animation: beat 1s infinite;
+}
+
+p {
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    padding: 15px 30px;
+    margin: 12px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff1493;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.message {
+    display: none;
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 30px;
+    border: 1px solid #ff8bc7;
+    border-radius: 20px;
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 0 30px #ff1493;
+    animation: appear 1s;
+}
+
+.message h2 {
+    color: #ffb6d9;
+    margin-bottom: 20px;
+}
+
+.message p {
+    font-size: 17px;
+    color: #ffe5f2;
+}
+
+.footer {
+    padding: 25px;
+    color: #ffb6d9;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    50% { text-shadow: 0 0 40px #ff1493; }
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="glow"></div>
+
+<div class="content">
+
+<div class="small">A SPECIAL DAY FOR A SPECIAL PERSON</div>
+
+<div class="heart">💗</div>
+
+<h1>Happy Birthday</h1>
+
+<div class="name">Jannatul Ferdous Esha</div>
+
+<div class="date">🌸 27 September 🌸</div>
+
+<p>
+Today is not just another day...<br>
+Today is the birthday of someone truly special. ❤️
+</p>
+
+<br>
+
+<button onclick="showSurprise()">
+🎁 Open Your Surprise
+</button>
+
+<button onclick="showLetter()">
+💌 Read My Letter
+</button>
+
+<div class="message" id="surprise">
+<h2>🎉 Surprise Esha! 🎉</h2>
+<p>
+You are a beautiful blessing in this world. 🌷<br>
+May your smile always shine brighter than the stars.<br>
+May every dream of yours come true.<br>
+Keep smiling and stay happy forever! ❤️
+</p>
+<h2>Happy Birthday Princess! 👑</h2>
+</div>
+
+<div class="message" id="letter">
+<h2>💌 Dear Esha,</h2>
+<p>
+On your special day, I wish you endless happiness,
+beautiful memories and a life full of love.
+
+May your every morning begin with a smile,
+and every night end with peace.
+
+You deserve all the beautiful things in this world.
+
+Stay blessed, stay beautiful,
+and never stop smiling. ❤️
+
+<br><br>
+<strong>With lots of love! 🌹</strong>
+</p>
+</div>
+
+</div>
+</section>
+
+<div class="footer">
+Made with ❤️ Just for Esha <br>
+© 27 September | A Day to Remember
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+    document.getElementById("letter").style.display = "none";
+    confetti();
+}
+
+function showLetter() {
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("surprise").style.display = "none";
+}
+
+function confetti() {
+    const emojis = ["❤️","💖","🌹","✨","🎉","💗","🌸"];
+
+    for(let i = 0; i < 45; i++) {
+        let item = document.createElement("div");
+        item.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        item.className = "floating";
+        item.style.left = Math.random()*100 + "vw";
+        item.style.animationDuration = (3+Math.random()*5)+"s";
+        item.style.fontSize = (15+Math.random()*25)+"px";
+
+        document.body.appendChild(item);
+
+        setTimeout(() => item.remove(), 8000);
+    }
+}
+
+// Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💗";
+    heart.className = "floating";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.animationDuration = "7s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}, 900);
+</script>
+
+</body>
+</html>
